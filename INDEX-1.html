@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Club Registration</title>
+    <!-- Custom, low-level CSS styling using Floats for layout -->
+    <style>
+        /* 1. Global & Utility Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+        }
+
+        /* The Classic Clearfix Hack: Essential for float-based layouts */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* 2. Form Container */
+        .form-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            /* Ensure the container holds the floated elements */
+            overflow: hidden; 
+        }
+        
+        /* 3. Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #4b5563;
+        }
+
+        /* 4. Low-Level Layout (CSS Floats) */
+
+        /* Container for two columns */
+        .two-cols {
+            margin-bottom: 12px;
+        }
+        
+        .column {
+            /* This is the core float technique: */
+            float: left;
+            width: 48%; 
+            padding: 0 1%; /* Adds internal space, but we also use margin below */
+            box-sizing: border-box; /* Includes padding in the width calculation */
+            margin-bottom: 16px; /* Spacing between rows */
+        }
+        
+        /* Ensures the last column sits correctly without extra margin */
+        .two-cols .column:nth-child(even) {
+            margin-right: 0;
+        }
+
+        /* Stack columns on small screens (standard media query break point) */
+        @media (max-width: 767px) { 
+            .column {
+                width: 100%;
+                float: none;
+                padding: 0;
+                margin-bottom: 16px;
+            }
+        }
+        
+        .form-group {
+            /* Margin is now handled by the .column wrapper */
+        }
+
+        /* 5. Input Fields */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+
+        select {
+            /* Basic arrow styling remains for better UX */
+            appearance: none; 
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234f46e5'%3e%3cpath d='M6 8l4 4 4-4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+        }
+
+        /* 6. Checkbox Section */
+        .checkbox-section {
+            padding-top: 8px;
+            margin-top: 16px;
+            border-top: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-section > label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-item {
+            /* Using inline-block for simple horizontal arrangement */
+            display: inline-block;
+            width: 90%; /* Default to single column for small screens */
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 640px) { 
+            .checkbox-item {
+                width: 48%; /* Two columns on larger screens */
+            }
+        }
+
+        .checkbox-item-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            color: #4f46e5;
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+        }
+
+
+        /* 7. Submit Button */
+        .submit-button {
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-button:hover {
+            background-color: #4338ca;
+            transform: scale(1.005);
+        }
+        
+        .submit-button:disabled {
+            background-color: #6366f1;
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: scale(1.0);
+            box-shadow: none;
+        }
+
+        /* 8. Status Message */
+        #status-message {
+            margin-top: 24px;
+            padding: 16px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-message-hidden {
+            display: none;
+        }
+
+        .status-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Form Container -->
+    <div class="form-container">
+        <header class="form-header">
+            <h1>Join the Club!</h1>
+            <p>Fill out the form below to register your interest in our college club activities.</p>
+        </header>
+
+        <!-- The Registration Form -->
+        <form id="registration-form" onsubmit="handleSubmission(event)">
+
+            <!-- 1. Basic Student Info - Float-based two columns -->
+            <div class="two-cols clearfix">
+                <!-- Full Name Column -->
+                <div class="column">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span style="color: #ef4444;">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+                </div>
+
+                <!-- Student ID Column -->
+                <div class="column">
+                    <div class="form-group">
+                        <label for="studentId">Student ID <span style="color: #ef4444;">*</span></label>
+                        <input type="text" id="studentId" name="studentId" required placeholder="e.g., A00123456">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Contact and Academic Info - Float-based two columns -->
+            <div class="two-cols clearfix">
+                <!-- Email Column -->
+                <div class="column">
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: #ef4444;">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="your.name@college.edu">
+                    </div>
+                </div>
+
+                <!-- Major Column -->
+                <div class="column">
+                    <div class="form-group">
+                        <label for="major">Current Major <span style="color: #ef4444;">*</span></label>
+                        <select id="major" name="major" required>
+                            <option value="" disabled selected>Select your major...</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="ENG">Engineering</option>
+                            <option value="BUS">Business Administration</option>
+                            <option value="ART">Arts & Humanities</option>
+                            <option value="SCI">Natural Sciences</option>
+                            <option value="OTH">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Club Activity Interest (Checkboxes) - Inline-Block Layout -->
+            <div class="checkbox-section">
+                <label>Which activities interest you?</label>
+                <div class="checkbox-grid clearfix">
+                    <!-- Checkbox 1 -->
+                    <div class="checkbox-item">
+                        <div class="checkbox-item-content">
+                            <input type="checkbox" id="activity1" name="activities" value="Workshops">
+                            <label for="activity1">Skill Workshops</label>
+                        </div>
+                    </div>
+                    <!-- Checkbox 2 -->
+                    <div class="checkbox-item">
+                        <div class="checkbox-item-content">
+                            <input type="checkbox" id="activity2" name="activities" value="Competitions">
+                            <label for="activity2">Campus Competitions</label>
+                        </div>
+                    </div>
+                    <!-- Checkbox 3 -->
+                    <div class="checkbox-item">
+                        <div class="checkbox-item-content">
+                            <input type="checkbox" id="activity3" name="activities" value="Social">
+                            <label for="activity3">Social Gatherings</label>
+                        </div>
+                    </div>
+                    <!-- Checkbox 4 -->
+                    <div class="checkbox-item">
+                        <div class="checkbox-item-content">
+                            <input type="checkbox" id="activity4" name="activities" value="Volunteering">
+                            <label for="activity4">Volunteering / Outreach</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. Why Join? (Textarea) -->
+            <div class="form-group">
+                <label for="message">Tell us why you want to join (Optional)</label>
+                <textarea id="message" name="message" rows="4" placeholder="I'm excited to meet new people and learn..."></textarea>
+            </div>
+
+            <!-- 5. Submit Button -->
+            <button type="submit" id="submit-button" class="submit-button">
+                Register Now
+            </button>
+        </form>
+
+        <!-- Message Box for Submission Status -->
+        <div id="status-message" class="status-message-hidden" role="alert"></div>
+
+    </div>
+
+    <!-- JavaScript for Form Handling -->
+    <script>
+        /**
+         * Custom function to handle form submission without actually submitting to a server.
+         * @param {Event} event - The form submission event.
+         */
+        function handleSubmission(event) {
+            // Prevent the browser from submitting the form normally (which would refresh the page)
+            event.preventDefault();
+
+            const statusMessage = document.getElementById('status-message');
+            const submitButton = document.getElementById('submit-button');
+            const fullName = document.getElementById('fullName').value;
+
+            // 1. Basic validation check (HTML handles most of this with 'required')
+            if (!fullName) {
+                statusMessage.textContent = 'Please fill in your Full Name.';
+                statusMessage.className = 'status-error'; // Apply error styling
+                return;
+            }
+            
+            // Clear any previous messages
+            statusMessage.className = 'status-message-hidden';
+
+            // 2. Disable button and show loading state
+            submitButton.textContent = 'Processing...';
+            submitButton.disabled = true;
+
+            // 3. Simulate a successful network submission delay
+            setTimeout(() => {
+                // Change UI to success state
+                statusMessage.textContent = `Thank you, ${fullName}! Your registration has been received. We'll be in touch at your college email soon.`;
+                statusMessage.className = 'status-success'; // Apply success styling
+
+                // Reset button and form
+                submitButton.textContent = 'Registration Complete!';
+                document.getElementById('registration-form').reset();
+
+                // Keep button disabled/in success state for a bit before allowing new submission
+                setTimeout(() => {
+                    submitButton.textContent = 'Register Now';
+                    submitButton.disabled = false;
+                    statusMessage.className = 'status-message-hidden'; // Hide status message again
+                }, 4000);
+
+            }, 1500); // 1.5 second delay
+        }
+    </script>
+</body>
+</html>
